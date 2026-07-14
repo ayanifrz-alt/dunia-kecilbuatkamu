@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dunia Kecil Tentang Kita ✨</title>
+    <style>
+        /* --- STYLE UTAMA (AESTHETIC DEEP PURPLE GALAXY) --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #160c16 0%, #080308 100%);
+            color: #f5ebe6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Bintang */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+        }
+
+        /* --- SCREEN AWAL (TAP TO PLAY) --- */
+        .intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0d050d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .intro-screen h2 {
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: #e6ccb8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* --- SCREEN PIN (GERBANG MASUK) --- */
+        .pin-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0d050d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.6s ease-in-out;
+        }
+
+        .pin-box {
+            background: rgba(35, 20, 35, 0.6);
+            backdrop-filter: blur(15px);
+            padding: 40px 25px;
+            border-radius: 24px;
+            border: 1px solid rgba(230, 204, 184, 0.2);
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .pin-box h2 {
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            color: #e6ccb8;
+            line-height: 1.5;
+        }
+
+        .pin-box input {
+            width: 80%;
+            padding: 12px;
+            font-size: 18px;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(230, 204, 184, 0.3);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            outline: none;
+            color: #fff;
+            letter-spacing: 5px;
+        }
+
+        .pin-box button {
+            background: #e6ccb8;
+            color: #1a0f1a;
+            border: none;
+            padding: 12px 30px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .error-msg { color: #ff6b6b; font-size: 13px; margin-top: 10px; display: none; }
+
+        /* --- 2. KONTEN UTAMA SLIDESHOW --- */
+        .main-content {
+            display: none;
+            width: 100%;
+            max-width: 440px;
+            height: 82vh;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(35, 20, 35, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 204, 184, 0.15);
+            border-radius: 25px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+        .slide h3 { font-size: 20px; color: #e6ccb8; margin-bottom: 20px; font-weight: normal; letter-spacing: 1px; }
+        .slide p { font-size: 14.5px; color: #d1c2b6; line-height: 1.7; text-align: justify; }
+        .slide .icon { font-size: 50px; margin-bottom: 15px; filter: drop-shadow(0 0 10px rgba(230,204,184,0.3)); }
+        .timer-box { font-size: 22px; font-weight: bold; color: #fff; margin-top: 20px; background: rgba(255,255,255,0.05); padding: 15px 30px; border-radius: 15px; border: 1px dashed #e6ccb8; letter-spacing: 1px; }
+
+        .nav-buttons { position: absolute; bottom: -55px; left: 0; width: 100%; display: flex; justify-content: space-between; padding: 0 5px; }
+        .nav-btn { background: rgba(230, 204, 184, 0.15); color: #e6ccb8; border: 1px solid rgba(230, 204, 184, 0.3); padding: 8px 22px; border-radius: 20px; cursor: pointer; font-size: 13px; transition: 0.2s; }
+        .nav-btn:hover { background: #e6ccb8; color: #1a0f1a; }
+
+        .btn-group { position: relative; width: 100%; height: 50px; margin-top: 30px; }
+        .choice-btn { position: absolute; padding: 10px 25px; font-weight: bold; border-radius: 20px; border: none; cursor: pointer; font-size: 13px; }
+        #yesBtn { background: #e6ccb8; color: #1a0f1a; left: 15%; }
+        #noBtn { background: #3d263d; color: #a19288; right: 15%; transition: 0.1s; }
+
+        .heart-bg { position: absolute; top: -10%; font-size: 20px; animation: fall linear infinite; pointer-events: none; z-index: 0; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Latar Belakang -->
+    <audio id="bgMusic" loop>
+        <source src="perunggu-ini-abadi.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="stars"></div>
+
+    <!-- SCREEN AWAL: UTK AKTIFKAN MUSIK OTOMATIS -->
+    <div class="intro-screen" id="introScreen" onclick="startEverything()">
+        <h2>PENCET LAYARNYA SEBENTAR YA... ✨</h2>
+    </div>
+
+    <!-- 1. GERBANG MASUK PIN -->
+    <div class="pin-screen" id="pinScreen">
+        <div class="pin-box">
+            <h2>MASUKKAN PIN RAHASIA<br>(sarannya tanggal lahir kamu, tahunnya angka depan sama belakang yaa) ❤️</h2>
+            <input type="password" id="pinInput" placeholder="••••••" maxlength="6">
+            <br>
+            <button onclick="unlockSlideshow()">Buka Dunia Kecil</button>
+            <p class="error-msg" id="errorMsg">PIN salah, coba diingat lagi ya... 🥺</p>
+        </div>
+    </div>
+
+    <!-- 2. KONTEN UTAMA MULTI-SLIDE -->
+    <div class="main-content" id="mainContent">
+        <!-- Slide 1: Pembuka / Cover -->
+        <div class="slide active">
+            <div class="icon">🌌</div>
+            <h3>Dunia kecil tentang kamu...</h3>
+            <p style="text-align: center;">Dunia kecilku ngga pernah seluas yang orang kira. Isinya cuma hal-hal sederhana yang tanpa sadar selalu ada kamu di dalamnya. Dari notifikasi yang selalu aku tunggu, sampai percakapan kecil yang mungkin buat kamu biasa aja tapi buat aku selalu punya arti yang besar.</p>
+        </div>
+
+        <!-- Slide 2: Hitungan Hari -->
+        <div class="slide">
+            <div class="icon">🗓️</div>
+            <h3>Waktu Yang Kita Lewati</h3>
+            <p style="text-align: center;">Sejak hari itu, duniaku mulai dipenuhi oleh bayangmu. Sampai detik ini, kita sudah berjalan bersama selama:</p>
+            <div class="timer-box" id="relationshipTimer" data-startdate="2026-02-11">Loading...</div>
+        </div>
+
+        <!-- Slide 3: Bagian 1 - Rumah -->
+        <div class="slide">
+            <div class="icon">🏠</div>
+            <h3>Tentang Rumah</h3>
+            <p>Aku pernah ngerasa kalau kamu adalah rumah yang paling nyaman, walaupun aku tau rumah itu kadang juga jadi tempat yang paling sering bikin aku terluka. Aneh ya, gimana seseorang bisa jadi alasan terbesar buat bahagia sekaligus alasan terbesar buat nangis, tapi itu yang aku rasain selama ini.</p>
+        </div>
+
+        <!-- Slide 4: Bagian 2 - Rasa Sayang -->
+        <div class="slide">
+            <div class="icon">🤍</div>
+            <h3>Sebuah Kepercayaan</h3>
+            <p>Aku selalu percaya kalau di balik semua sikap kamu ada rasa sayang yang tulus, karena berkali-kali kamu bilang kalau rasa itu ngga pernah berubah dan aku juga ngga pernah benar-benar ngeraguin itu. Yang bikin aku sedih bukan karena aku ngerasa ngga disayang, tapi karena kadang cara kamu memperlakukan aku ngga sejalan sama rasa yang kamu bilang.</p>
+        </div>
+
+        <!-- Slide 5: Bagian 3 - Berusaha Mengerti -->
+        <div class="slide">
+            <div class="icon">⏳</div>
+            <h3>Nenangin Hati</h3>
+            <p>Aku selalu berusaha ngerti kamu lebih dari aku ngerti diri aku sendiri. Selalu nyari alasan kenapa kamu bersikap seperti itu supaya aku ngga gampang marah sama kamu, padahal di saat yang sama aku juga lagi berusaha nenangin hati aku yang pelan-pelan capek karena terlalu sering dipatahkan oleh orang yang sama.</p>
+        </div>
+
+        <!-- Slide 6: Bagian 4 - Hal Kecil -->
+        <div class="slide">
+            <div class="icon">✨</div>
+            <h3>Kebahagiaan Sederhana</h3>
+            <p>Aku pernah bahagia cuma karena hal kecil dari kamu. Sesederhana kamu ngabarin aku duluan, nanyain kabar aku, atau ngelakuin hal-hal yang bikin aku ngerasa dipilih. Buat orang lain mungkin itu biasa aja, tapi buat aku itu cukup buat bikin satu hari penuh terasa indah.</p>
+        </div>
+
+        <!-- Slide 7: Bagian 5 - Menyiapkan Kado -->
+        <div class="slide">
+            <div class="icon">🎁</div>
+            <h3>Di Balik Sesuatu Ini</h3>
+            <p>Makanya waktu aku nyiapin sesuatu buat kamu, aku ngelakuinnya dengan hati yang bener-bener bahagia. Aku seneng karena bisa bikin seseorang yang berarti buat aku ikut bahagia, walaupun di waktu yang sama aku juga lagi nyimpen rasa kecewa yang bahkan sampai sekarang masih susah aku jelasin.</p>
+        </div>
+
+        <!-- Slide 8: Bagian 6 - Doa & Harapan -->
+        <div class="slide">
+            <div class="icon">💭</div>
+            <h3>Tempat Terbesar</h3>
+            <p>Mungkin kamu ngga pernah sadar seberapa besar tempat yang kamu punya di dunia kecilku, karena buat kamu semua ini mungkin cuma bagian kecil dari hidup kamu. Tapi buat aku, kamu pernah jadi bagian yang paling sering aku doain, paling sering aku tunggu, dan paling sering aku usahain.</p>
+        </div>
+
+        <!-- Slide 9: Bagian 7 - Belajar Ketenangan -->
+        <div class="slide">
+            <div class="icon">🌊</div>
+            <h3>Ketenangan</h3>
+            <p>Kalau suatu hari nanti dunia kecil ini berubah, semoga bukan karena aku berhenti peduli sama kamu, tapi karena aku akhirnya belajar kalau seseorang yang benar-benar disayang juga pantas ngerasain ketenangan, bukan cuma bertahan di antara bahagia dan sakit hati yang datang bergantian.</p>
+        </div>
+
+        <!-- Slide 10: Akhir Cerita / Penutup -->
+        <div class="slide">
+            <div class="icon">🕊️</div>
+            <h3>Terima Kasih...</h3>
+            <p>Terima kasih ya karena pernah jadi bagian paling indah di dunia kecil yang aku punya, walaupun akhirnya kamu juga jadi bagian yang ngajarin aku kalau mencintai seseorang dengan tulus ternyata ngga selalu cukup untuk membuat hati tetap utuh. 🤍</p>
+            
+            <div class="btn-group">
+                <button class="choice-btn" id="yesBtn" onclick="alert('Terima kasih sudah membaca dunia kecilku sampai selesai ya... 🤍')">I See</button>
+                <button class="choice-btn" id="noBtn">Gak</button>
+            </div>
+        </div>
+
+        <!-- Tombol Navigasi -->
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Back</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <!-- --- JAVASCRIPT KONTROL UTAMA --- -->
+    <script>
+        const PIN_RAHASIA = "130728";
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        // 1. Fungsi Klik Pertama (Musik Langsung Jalan di Layar PIN)
+        function startEverything() {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(err => console.log("Musik diizinkan berputar."));
+            
+            // Hilangkan screen intro, masuk ke screen PIN
+            document.getElementById('introScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('introScreen').style.display = 'none';
+            }, 500);
+        }
+
+        // 2. Fungsi Validasi PIN
+        function unlockSlideshow() {
+            const input = document.getElementById('pinInput').value;
+            const error = document.getElementById('errorMsg');
+
+            if (input === PIN_RAHASIA) {
+                document.getElementById('pinScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('pinScreen').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                }, 600);
+
+                setInterval(createHeartBg, 600); // Efek hujan hati dimulai setelah PIN benar
+            } else {
+                error.style.display = 'block';
+                document.getElementById('pinInput').value = "";
+            }
+        }
+
+        // Fungsi Pindah Slide
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Hitung Otomatis Tanggal Hubungan
+        function updateTimer() {
+            const timerElement = document.getElementById('relationshipTimer');
+            const startDateStr = timerElement.getAttribute('data-startdate');
+            const startDate = new Date(startDateStr + "T00:00:00");
+            const now = new Date();
+            const diffInMs = now - startDate;
+
+            if (diffInMs < 0) {
+                timerElement.innerHTML = "0 Hari";
+                return;
+            }
+
+            const days = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+            timerElement.innerHTML = `${days} Hari`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Tombol "Gak" Lari-Lari
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('touchstart', function(e) { e.preventDefault(); moveButton(); });
+
+        function moveButton() {
+            const maxX = 160;
+            const maxY = 60;
+            const randomX = Math.floor(Math.random() * maxX) - 80;
+            const randomY = Math.floor(Math.random() * maxY) - 30;
+            noBtn.style.left = `calc(50% + ${randomX}px)`;
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Efek Partikel Hati
+        function createHeartBg() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = ['❤️','💖','✨','🤍'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random() * 0.4 + 0.2;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
